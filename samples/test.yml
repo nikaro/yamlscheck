@@ -1,0 +1,5 @@
+# test
+hello: world
+---
+# yaml-language-server: $schema=toto.json
+another: doc
