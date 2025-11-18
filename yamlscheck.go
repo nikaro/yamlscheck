@@ -102,25 +102,37 @@ func getHeadComment(file string) (string, error) {
 	return strings.TrimSpace(string(output)), nil
 }
 
-func validateDocument(schemaFile, documentFile string) (bool, string, error) {
+func validateDocument(schemaFile, documentFile string, dryRun, verbose bool) (string, error) {
 	cmd := exec.Command("check-jsonschema", "--schemafile", schemaFile, documentFile)
+
+	if verbose || dryRun {
+		fmt.Printf("%s\n", cmd.String())
+	}
+
+	if dryRun {
+		return "", nil
+	}
+
 	output, err := cmd.CombinedOutput()
 
 	if err != nil {
-		return false, string(output), nil
+		return string(output), err
 	}
 
-	return true, string(output), nil
+	return string(output), nil
 }
 
 func main() {
 	var (
-		file   string
-		dryRun bool
+		file     string
+		dryRun   bool
+		verbose  bool
+		failures int
 	)
 
 	flag.StringVar(&file, "file", "", "YAML file to validate")
-	flag.BoolVar(&dryRun, "dry-run", false, "Show commands without executing")
+	flag.BoolVar(&dryRun, "dry-run", false, "Do not execute commands")
+	flag.BoolVar(&verbose, "verbose", false, "Show commands")
 	flag.Parse()
 
 	// Check requirements
@@ -190,20 +202,15 @@ func main() {
 		schema = resolveSchemaPath(file, schema)
 
 		// Validate document against its schema
-		if dryRun {
-			fmt.Printf("check-jsonschema --schemafile %s %s\n", schema, tempFile)
-			continue
-		}
+		output, err := validateDocument(schema, tempFile, dryRun, verbose)
 
-		success, output, err := validateDocument(schema, tempFile)
+		fmt.Fprintf(os.Stderr, "%s:doc-%d: %s", file, i, output)
+
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "Error validating document: %v\n", err)
-			os.Exit(1)
+			failures += 1
 		}
-
-		if !success {
-			fmt.Fprint(os.Stderr, output)
-			os.Exit(1)
-		}
+	}
+	if failures > 0 {
+		os.Exit(1)
 	}
 }
