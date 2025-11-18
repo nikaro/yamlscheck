@@ -3,6 +3,7 @@ package main
 import (
 	"flag"
 	"fmt"
+	"net/url"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -12,15 +13,11 @@ import (
 	"syscall"
 )
 
-const (
-	tempDirPrefix  = "yamlscheck-"
-	tempFileSuffix = ".yaml"
-)
+const tempDirPrefix = "yamlscheck-"
+const tempFileSuffix = ".yaml"
 
-var (
-	binRequirements = []string{"check-jsonschema", "yq"}
-	schemaRegex     = regexp.MustCompile(`^yaml-language-server\s*:\s*\$schema=(.+)$`)
-)
+var binRequirements = []string{"check-jsonschema", "yq"}
+var schemaRegex = regexp.MustCompile(`^yaml-language-server\s*:\s*\$schema=(.+)$`)
 
 func checkRequirements() error {
 	var missing []string
@@ -71,6 +68,22 @@ func getDocumentIndices(file string) ([]int, error) {
 	}
 
 	return indices, nil
+}
+
+func isURL(s string) bool {
+	u, err := url.Parse(s)
+	return err == nil && u.Scheme != "" && u.Host != ""
+}
+
+func resolveSchemaPath(yamlFile, schema string) string {
+	// If schema path is a URL, use it as-is
+	// Otherwise, if it's a relative path, resolve it relative to the YAML file's directory
+	if !isURL(schema) && !filepath.IsAbs(schema) {
+		yamlDir := filepath.Dir(yamlFile)
+		schema = filepath.Join(yamlDir, schema)
+		schema = filepath.Clean(schema)
+	}
+	return schema
 }
 
 func getHeadComment(file string) (string, error) {
@@ -172,6 +185,9 @@ func main() {
 		}
 
 		schema := schemaMatch[1]
+
+		// Resolve schema path relative to the YAML file if needed
+		schema = resolveSchemaPath(file, schema)
 
 		// Validate document against its schema
 		if dryRun {
