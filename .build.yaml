@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://json.schemastore.org/sourcehut-build-0.65.0.json
+
+image: alpine/edge
+packages:
+  - buildah
+  - podman
+secrets:
+  - f84fd861-de6e-41c9-b2de-9956c86d22b7
+sources:
+  - https://git.sr.ht:~nka/yamlscheck
+tasks:
+  - build: |-
+      _user=$(id -un)
+      echo "${_user}:10000:65536" | sudo tee /etc/subuid
+      echo "${_user}:10000:65536" | sudo tee /etc/subgid
+      cd ./yamlscheck/
+      buildah build \
+        --isolation chroot \
+        --tag docker.io/nikaro/yamlscheck \
+        --file ./Dockerfile \
+        ./
