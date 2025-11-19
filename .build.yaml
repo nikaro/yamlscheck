@@ -17,9 +17,15 @@ tasks:
       _user=$(id -un)
       echo "${_user}:10000:65536" | sudo tee /etc/subuid
       echo "${_user}:10000:65536" | sudo tee /etc/subgid
+
       cd ./yamlscheck/
+
       buildah build \
         --isolation chroot \
         --tag docker.io/nikaro/yamlscheck \
         --file ./Dockerfile \
         ./
+
+      buildah push \
+        docker.io/nikaro/yamlscheck \
+        docker://docker.io/nikaro/yamlscheck:${GIT_REF#refs/tags/}
