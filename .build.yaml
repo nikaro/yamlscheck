@@ -10,10 +10,6 @@ sources:
   - https://git.sr.ht:~nka/yamlscheck
 tasks:
   - build: |-
-      if [[ ! "$GIT_REF" =~ ^refs/tags/ ]]; then
-        exit 0
-      fi
-
       _user=$(id -un)
       echo "${_user}:10000:65536" | sudo tee /etc/subuid
       echo "${_user}:10000:65536" | sudo tee /etc/subgid
@@ -26,6 +22,14 @@ tasks:
         --file ./Dockerfile \
         ./
 
-      buildah push \
-        docker.io/nikaro/yamlscheck \
-        docker://docker.io/nikaro/yamlscheck:${GIT_REF#refs/tags/}
+      if [[ "$GIT_REF" = refs/heads/main ]]; then
+        buildah push \
+          docker.io/nikaro/yamlscheck \
+          docker://docker.io/nikaro/yamlscheck:latest
+      fi
+
+      if [[ "$GIT_REF" =~ ^refs/tags/ ]]; then
+        buildah push \
+          docker.io/nikaro/yamlscheck \
+          docker://docker.io/nikaro/yamlscheck:${GIT_REF#refs/tags/}
+      fi
