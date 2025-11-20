@@ -1,0 +1,6 @@
+- id: yamlscheck
+  name: yamlscheck
+  description: Check YAML documents against their schema.
+  entry: yamlscheck -file
+  types: [yaml]
+  language: golang
