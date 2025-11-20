@@ -1,6 +1,6 @@
 # BUILD
 
-FROM golang:1.25-alpine AS builder
+FROM docker.io/golang:1.25-alpine AS builder
 
 WORKDIR /app
 
@@ -12,7 +12,7 @@ RUN go build -ldflags="-s -w" -o yamlscheck .
 
 # RUN
 
-FROM alpine:latest
+FROM docker.io/alpine:3.22
 
 RUN apk add --no-cache check-jsonschema yq
 
