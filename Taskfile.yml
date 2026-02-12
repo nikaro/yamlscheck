@@ -1,0 +1,40 @@
+version: "3"
+
+vars:
+  IMAGE_NAME: docker.io/nikaro/yamlscheck
+  GIT_REF:
+    sh: |
+      if [ -n "$GIT_REF" ]; then
+        echo "$GIT_REF"
+      elif git describe --tags --exact-match >/dev/null 2>&1; then
+        echo "refs/tags/$(git describe --tags --exact-match)"
+      else
+        echo "refs/heads/$(git rev-parse --abbrev-ref HEAD)"
+      fi
+
+tasks:
+  build:
+    desc: Build the Docker image
+    cmds:
+      - docker build -t {{.IMAGE_NAME}} -f ./Dockerfile .
+
+  push:
+    desc: Push the Docker image to the registry based on GIT_REF
+    cmds:
+      - |
+        if [ "{{.GIT_REF}}" = "refs/heads/main" ]; then
+          docker tag {{.IMAGE_NAME}} {{.IMAGE_NAME}}:latest
+          docker push {{.IMAGE_NAME}}:latest
+        fi
+      - |
+        if echo "{{.GIT_REF}}" | grep -q "^refs/tags/"; then
+          TAG=$(echo "{{.GIT_REF}}" | sed 's|^refs/tags/||')
+          docker tag {{.IMAGE_NAME}} {{.IMAGE_NAME}}:${TAG}
+          docker push {{.IMAGE_NAME}}:${TAG}
+        fi
+
+  default:
+    desc: Build and push the Docker image
+    cmds:
+      - task: build
+      - task: push
