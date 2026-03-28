@@ -7,7 +7,7 @@ packages:
 secrets:
   - f84fd861-de6e-41c9-b2de-9956c86d22b7
 sources:
-  - https://git.sr.ht:~nka/yamlscheck
+  - https://git.karolak.fr/nicolas/yamlscheck
 tasks:
   - build: |-
       _user=$(id -un)

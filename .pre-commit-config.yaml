@@ -39,7 +39,7 @@ repos:
     rev: v2.14.0
     hooks:
       - id: hadolint
-  - repo: https://git.sr.ht/~nka/yamlscheck
+  - repo: https://git.karolak.fr/nicolas/yamlscheck
     rev: 0.2.0
     hooks:
       - id: yamlscheck
