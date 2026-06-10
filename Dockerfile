@@ -12,7 +12,7 @@ RUN go build -ldflags="-s -w" -o yamlscheck .
 
 # RUN
 
-FROM docker.io/alpine:3.23
+FROM docker.io/alpine:3.24
 
 RUN apk add --no-cache check-jsonschema yq
 
