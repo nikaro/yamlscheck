@@ -21,7 +21,7 @@ tasks:
   test:
     desc: Run tests
     cmds:
-      - go test -v ./...
+      - go test ./...
 
   build:
     desc: Build the binary
@@ -33,11 +33,16 @@ tasks:
       - lint
       - test
       - build
+    cmds:
+      - semrel release
+
+  publish:
+    deps:
+      - release
     env:
       GITEA_TOKEN:
         sh: strongbox-cli get Forgejo -f goreleaser -d Home -u
     cmds:
-      - semrel release
       - goreleaser release --clean
 
   docker:build:
