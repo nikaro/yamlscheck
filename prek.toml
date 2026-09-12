@@ -30,7 +30,7 @@ hooks = [{ id = "prettier", stages = ["pre-commit"] }]
 
 [[repos]]
 repo = "https://github.com/rvben/rumdl-pre-commit"
-rev = "v0.2.62"
+rev = "v0.2.73"
 hooks = [
   { id = "rumdl" },
   { id = "rumdl-fmt" },
@@ -38,5 +38,12 @@ hooks = [
 
 [[repos]]
 repo = "https://github.com/golangci/golangci-lint"
-rev = "v2.13.1"
+rev = "v2.13.2"
 hooks = [{ id = "golangci-lint-full" }, { id = "golangci-lint-fmt" }]
+
+[[repos]]
+repo = "https://github.com/AleksaC/hadolint-py"
+rev = "v2.15.1"
+hooks = [
+  { id = "hadolint" },
+]

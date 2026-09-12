@@ -16,6 +16,6 @@ FROM docker.io/alpine:3.24
 
 COPY --from=builder /app/yamlscheck /bin/yamlscheck
 
-USER nobody
+USER 65534
 
 ENTRYPOINT ["/bin/yamlscheck"]
