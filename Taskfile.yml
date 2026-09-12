@@ -13,12 +13,27 @@ vars:
       fi
 
 tasks:
+  lint:
+    desc: Run linters
+    cmds:
+      - golangci-lint run ./...
+
+  test:
+    desc: Run tests
+    cmds:
+      - go test -v ./...
+
   build:
+    desc: Build the binary
+    cmds:
+      - go build -o yamlscheck .
+
+  docker:build:
     desc: Build the Docker image
     cmds:
       - docker build -t {{.IMAGE_NAME}} -f ./Dockerfile .
 
-  push:
+  docker:push:
     desc: Push the Docker image to the registry based on GIT_REF
     cmds:
       - |
@@ -34,7 +49,5 @@ tasks:
         fi
 
   default:
-    desc: Build and push the Docker image
     cmds:
       - task: build
-      - task: push

@@ -1,11 +1,6 @@
 # yamlscheck
 
-Validates YAML documents against schemas defined in their head comments.
-
-## Requirements
-
-- `check-jsonschema`
-- `yq`
+Validates YAML documents against JSON schemas defined in their head comments.
 
 ## Usage
 
@@ -15,14 +10,17 @@ yamlscheck [flags] <yaml-file>...
 
 Available flags:
 
-- `-dry-run`: Do not execute commands
-- `-verbose`: Show commands being executed
 - `-debug`: Enable debug output
 
-Each YAML document should have a head comment defining its schema:
+Each YAML document should have a head comment defining its schema. Two formats
+are supported:
 
 ```yaml
 # yaml-language-server: $schema=<schema-path-or-url>
+```
+
+```yaml
+# $schema: <schema-path-or-url>
 ```
 
 With Docker:

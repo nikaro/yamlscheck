@@ -1,1 +1,4 @@
 /yamlscheck
+coverage.out
+coverage.html
+*.exe

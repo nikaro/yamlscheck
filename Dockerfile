@@ -14,8 +14,6 @@ RUN go build -ldflags="-s -w" -o yamlscheck .
 
 FROM docker.io/alpine:3.24
 
-RUN apk add --no-cache check-jsonschema yq
-
 COPY --from=builder /app/yamlscheck /bin/yamlscheck
 
 USER nobody
