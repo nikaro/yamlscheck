@@ -20,3 +20,9 @@ rules:
     bump: patch
 commit_changelog: false
 tag_exists_strategy: error
+plugins:
+  - uses: "@semrel/provider-gitea"
+    args:
+      base_url: https://git.karolak.fr
+      owner: nicolas
+      repo: yamlscheck

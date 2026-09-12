@@ -33,6 +33,9 @@ tasks:
       - lint
       - test
       - build
+    env:
+      SEMREL_PLUGIN_TOKEN:
+        sh: strongbox-cli get Forgejo -f goreleaser -d Home -u
     cmds:
       - semrel release
 
