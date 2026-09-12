@@ -28,6 +28,18 @@ tasks:
     cmds:
       - go build -o yamlscheck .
 
+  release:
+    deps:
+      - lint
+      - test
+      - build
+    env:
+      GITEA_TOKEN:
+        sh: strongbox-cli get Forgejo -f goreleaser -d Home -u
+    cmds:
+      - semrel release
+      - goreleaser release --clean
+
   docker:build:
     desc: Build the Docker image
     cmds:
