@@ -1,3 +1,4 @@
+dist/
 /yamlscheck
 coverage.out
 coverage.html
