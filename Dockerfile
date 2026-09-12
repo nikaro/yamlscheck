@@ -6,7 +6,7 @@ WORKDIR /app
 
 ENV CGO_ENABLED=0
 
-COPY go.mod *.go ./
+COPY go.mod go.sum *.go ./
 
 RUN go build -ldflags="-s -w" -o yamlscheck .
 
