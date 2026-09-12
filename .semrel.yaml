@@ -1,0 +1,22 @@
+# $schema: https://registry.semrel.io/schemas/core/v1.json
+schemaVersion: 1
+branches:
+  - name: main
+tagPrefix: ""
+rules:
+  - type: feat
+    bump: minor
+  - type: fix
+    bump: patch
+  - type: perf
+    bump: patch
+  - type: revert
+    bump: patch
+  - type: chore
+    scope: deps
+    bump: patch
+  - type: build
+    scope: deps
+    bump: patch
+commit_changelog: false
+tag_exists_strategy: error
