@@ -43,7 +43,7 @@ tasks:
       GITEA_TOKEN:
         sh: strongbox-cli get Forgejo -f goreleaser -d Home -u
     cmds:
-      - goreleaser release --clean
+      - goreleaser release --auto-snapshot --clean
 
   docker:build:
     desc: Build the Docker image
